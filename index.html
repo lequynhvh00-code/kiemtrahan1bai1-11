@@ -8,6 +8,7 @@
 .audioBox{background:#f7faff;border:1px solid #cfe0f7;border-radius:12px;padding:14px;margin:12px 0}.audioTitle{font-weight:900;color:#2459a6}.audioRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.audioRow button,.action{border:0;border-radius:10px;padding:11px 16px;font-weight:900;cursor:pointer}.play{background:var(--blue);color:#fff}.stop{background:#fee2e2;color:#991b1b}.speed{display:flex;align-items:center;gap:8px}.speed input{width:180px}.voiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.voice{border:1px solid #dbe2eb;border-radius:10px;padding:9px}.voice select{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px}.small{font-size:13px;color:var(--muted)}textarea{width:100%;font:16px Arial;padding:11px 13px;border:1px solid #cbd5e1;border-radius:9px;margin-top:7px;min-height:88px;resize:vertical}.passage{background:#f7faff;border:1px solid #d7e4f5;border-radius:12px;padding:15px;margin:12px 0;font-size:18px}
 .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.submit{background:var(--blue);color:#fff}.reset{background:#e8eef6;color:#23334d}.secondary{background:#e8f3ff;color:#2459a6}
 #result{display:none}.score{font-size:40px;font-weight:900;text-align:center;color:var(--blue)}.correct{font-size:22px;font-weight:900;text-align:center;color:var(--green)}.resultrow{padding:8px 10px;border-bottom:1px solid #e5eaf0}.ok{color:#168154;font-weight:800}.bad{color:#c02626;font-weight:800}.partial{color:#b45309;font-weight:800}.rubric{background:#fff8e8;border:1px solid #f2d39a;border-radius:10px;padding:11px;font-size:13px;margin-top:10px}
+.result-note{margin:16px 0 4px;padding:13px 15px;border-left:4px solid #2f67d8;background:#f7faff;border-radius:9px;font-size:15px;font-weight:700;color:#334155}
 #leaveMonitor{margin:10px 0;padding:9px 12px;border:1px solid #dbe5f2;border-radius:9px;background:#f8fbff;font-size:14px;color:#475569}#leaveCount{font-weight:900;color:#c2410c}
 @media(max-width:900px){.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.layout{display:block}.main{margin-left:0;width:100%;padding:10px}.navgrid{grid-template-columns:repeat(10,1fr)}.fields,.opts,.voiceGrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.navgrid{grid-template-columns:repeat(8,1fr)}.fields,.opts,.voiceGrid{grid-template-columns:1fr}.timerbar{flex-wrap:wrap}}
 
@@ -112,8 +113,9 @@ body.exam-locked .timerbar,body.exam-locked .card{visibility:hidden;height:0;ove
 <div class="audioBox"><div class="audioTitle">🎧 Trình phát bài nghe tự động</div><div class="small">Mỗi bài nghe sẽ được đọc <b>2 lần</b>. Nếu là hội thoại, hệ thống tự phân vai <b>giọng nam / giọng nữ</b>. Bạn có thể chỉnh tốc độ đọc trước khi phát.</div>
 <div class="audioRow"><button class="action play" onclick="playAll()">▶ ĐỌC 5 BÀI NGHE (2 LẦN)</button><button class="action stop" onclick="stopSpeech()">■ DỪNG</button><button class="action" onclick="testVoice('M')">🔊 THỬ GIỌNG NAM</button><button class="action" onclick="testVoice('F')">🔊 THỬ GIỌNG NỮ</button><div class="speed">Tốc độ: <b id="speedVal">1.0×</b><input id="speed" type="range" min="0.65" max="1.35" step="0.05" value="1"></div></div>
 <div class="voiceGrid"><div class="voice"><b>Giọng nam</b><select id="maleVoice"></select></div><div class="voice"><b>Giọng nữ</b><select id="femaleVoice"></select></div></div><div class="small" id="audioStatus">Sẵn sàng. Trình duyệt cần hỗ trợ Speech Synthesis.</div></div><div class="q" id="q1"><div class="qtext"><b>Câu 1.</b> Chọn đáp án đúng.</div><div class="opts"><label><input type="radio" name="q1" value="A"> <span><b>A.</b> 米饭</span></label><label><input type="radio" name="q1" value="B"> <span><b>B.</b> 苹果</span></label><label><input type="radio" name="q1" value="C"> <span><b>C.</b> 饺子</span></label><label><input type="radio" name="q1" value="D"> <span><b>D.</b> 馒头</span></label></div></div><div class="q" id="q2"><div class="qtext"><b>Câu 2.</b> Chọn đáp án đúng.</div><div class="opts"><label><input type="radio" name="q2" value="A"> <span><b>A.</b> 一百美元</span></label><label><input type="radio" name="q2" value="B"> <span><b>B.</b> 两百美元</span></label><label><input type="radio" name="q2" value="C"> <span><b>C.</b> 三百美元</span></label><label><input type="radio" name="q2" value="D"> <span><b>D.</b> 五百美元</span></label></div></div><div class="q" id="q3"><div class="qtext"><b>Câu 3.</b> Chọn đáp án đúng.</div><div class="opts"><label><input type="radio" name="q3" value="A"> <span><b>A.</b> 106</span></label><label><input type="radio" name="q3" value="B"> <span><b>B.</b> 160</span></label><label><input type="radio" name="q3" value="C"> <span><b>C.</b> 601</span></label><label><input type="radio" name="q3" value="D"> <span><b>D.</b> 610</span></label></div></div><div class="q" id="q4"><div class="qtext"><b>Câu 4.</b> Chọn đáp án đúng.</div><div class="opts"><label><input type="radio" name="q4" value="A"> <span><b>A.</b> 星期五</span></label><label><input type="radio" name="q4" value="B"> <span><b>B.</b> 星期六</span></label><label><input type="radio" name="q4" value="C"> <span><b>C.</b> 星期日</span></label><label><input type="radio" name="q4" value="D"> <span><b>D.</b> 星期一</span></label></div></div><div class="q" id="q5"><div class="qtext"><b>Câu 5.</b> Chọn đáp án đúng.</div><div class="opts"><label><input type="radio" name="q5" value="A"> <span><b>A.</b> 一位老师</span></label><label><input type="radio" name="q5" value="B"> <span><b>B.</b> 一个学生</span></label><label><input type="radio" name="q5" value="C"> <span><b>C.</b> 一个朋友</span></label><label><input type="radio" name="q5" value="D"> <span><b>D.</b> 一个营业员</span></label></div></div></section><section class="card"><h2>PHẦN II. TỪ VỰNG & PINYIN</h2><p>Chọn đáp án đúng A, B, C hoặc D.</p><div class="q" id="q6"><div class="qtext"><b>Câu 6.</b> “身体” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q6" value="A"> <span><b>A.</b> công việc</span></label><label><input type="radio" name="q6" value="B"> <span><b>B.</b> sức khỏe / cơ thể</span></label><label><input type="radio" name="q6" value="C"> <span><b>C.</b> tên</span></label><label><input type="radio" name="q6" value="D"> <span><b>D.</b> gia đình</span></label></div></div><div class="q" id="q7"><div class="qtext"><b>Câu 7.</b> “发音” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q7" value="A"> <span><b>A.</b> phát âm</span></label><label><input type="radio" name="q7" value="B"> <span><b>B.</b> giới thiệu</span></label><label><input type="radio" name="q7" value="C"> <span><b>C.</b> học tập</span></label><label><input type="radio" name="q7" value="D"> <span><b>D.</b> đọc sách</span></label></div></div><div class="q" id="q8"><div class="qtext"><b>Câu 8.</b> “馒头” là:</div><div class="opts"><label><input type="radio" name="q8" value="A"> <span><b>A.</b> mì</span></label><label><input type="radio" name="q8" value="B"> <span><b>B.</b> bánh bao chay</span></label><label><input type="radio" name="q8" value="C"> <span><b>C.</b> cơm</span></label><label><input type="radio" name="q8" value="D"> <span><b>D.</b> sủi cảo</span></label></div></div><div class="q" id="q9"><div class="qtext"><b>Câu 9.</b> “营业员” là:</div><div class="opts"><label><input type="radio" name="q9" value="A"> <span><b>A.</b> giáo sư</span></label><label><input type="radio" name="q9" value="B"> <span><b>B.</b> thư ký</span></label><label><input type="radio" name="q9" value="C"> <span><b>C.</b> nhân viên bán hàng</span></label><label><input type="radio" name="q9" value="D"> <span><b>D.</b> hiệu trưởng</span></label></div></div><div class="q" id="q10"><div class="qtext"><b>Câu 10.</b> “换” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q10" value="A"> <span><b>A.</b> tìm</span></label><label><input type="radio" name="q10" value="B"> <span><b>B.</b> đổi</span></label><label><input type="radio" name="q10" value="C"> <span><b>C.</b> gửi</span></label><label><input type="radio" name="q10" value="D"> <span><b>D.</b> mua</span></label></div></div><div class="q" id="q11"><div class="qtext"><b>Câu 11.</b> “一会儿” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q11" value="A"> <span><b>A.</b> một lát</span></label><label><input type="radio" name="q11" value="B"> <span><b>B.</b> một ngày</span></label><label><input type="radio" name="q11" value="C"> <span><b>C.</b> một lần</span></label><label><input type="radio" name="q11" value="D"> <span><b>D.</b> một người</span></label></div></div><div class="q" id="q12"><div class="qtext"><b>Câu 12.</b> “留学生” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q12" value="A"> <span><b>A.</b> giáo viên</span></label><label><input type="radio" name="q12" value="B"> <span><b>B.</b> sinh viên Trung Quốc</span></label><label><input type="radio" name="q12" value="C"> <span><b>C.</b> lưu học sinh</span></label><label><input type="radio" name="q12" value="D"> <span><b>D.</b> nhân viên</span></label></div></div><div class="q" id="q13"><div class="qtext"><b>Câu 13.</b> “贵姓” dùng để hỏi:</div><div class="opts"><label><input type="radio" name="q13" value="A"> <span><b>A.</b> tên</span></label><label><input type="radio" name="q13" value="B"> <span><b>B.</b> tuổi</span></label><label><input type="radio" name="q13" value="C"> <span><b>C.</b> họ</span></label><label><input type="radio" name="q13" value="D"> <span><b>D.</b> quốc tịch</span></label></div></div><div class="q" id="q14"><div class="qtext"><b>Câu 14.</b> “杂志” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q14" value="A"> <span><b>A.</b> thư</span></label><label><input type="radio" name="q14" value="B"> <span><b>B.</b> tạp chí</span></label><label><input type="radio" name="q14" value="C"> <span><b>C.</b> sách giáo khoa</span></label><label><input type="radio" name="q14" value="D"> <span><b>D.</b> báo</span></label></div></div><div class="q" id="q15"><div class="qtext"><b>Câu 15.</b> “手机” có nghĩa là:</div><div class="opts"><label><input type="radio" name="q15" value="A"> <span><b>A.</b> số điện thoại</span></label><label><input type="radio" name="q15" value="B"> <span><b>B.</b> điện thoại di động</span></label><label><input type="radio" name="q15" value="C"> <span><b>C.</b> điện thoại bàn</span></label><label><input type="radio" name="q15" value="D"> <span><b>D.</b> máy tính</span></label></div></div><div class="q" id="q16"><div class="qtext"><b>Câu 16.</b> Pinyin đúng của “学习” là:</div><div class="opts"><label><input type="radio" name="q16" value="A"> <span><b>A.</b> xuěxí</span></label><label><input type="radio" name="q16" value="B"> <span><b>B.</b> xuéxí</span></label><label><input type="radio" name="q16" value="C"> <span><b>C.</b> xuéxǐ</span></label><label><input type="radio" name="q16" value="D"> <span><b>D.</b> xuěxǐ</span></label></div></div><div class="q" id="q17"><div class="qtext"><b>Câu 17.</b> Pinyin đúng của “明天” là:</div><div class="opts"><label><input type="radio" name="q17" value="A"> <span><b>A.</b> míngtiān</span></label><label><input type="radio" name="q17" value="B"> <span><b>B.</b> míngtián</span></label><label><input type="radio" name="q17" value="C"> <span><b>C.</b> mǐngtiān</span></label><label><input type="radio" name="q17" value="D"> <span><b>D.</b> míngtiǎn</span></label></div></div><div class="q" id="q18"><div class="qtext"><b>Câu 18.</b> Pinyin đúng của “请问” là:</div><div class="opts"><label><input type="radio" name="q18" value="A"> <span><b>A.</b> qīngwèn</span></label><label><input type="radio" name="q18" value="B"> <span><b>B.</b> qíngwèn</span></label><label><input type="radio" name="q18" value="C"> <span><b>C.</b> qǐngwèn</span></label><label><input type="radio" name="q18" value="D"> <span><b>D.</b> qǐngwén</span></label></div></div><div class="q" id="q19"><div class="qtext"><b>Câu 19.</b> Pinyin đúng của “饺子” là:</div><div class="opts"><label><input type="radio" name="q19" value="A"> <span><b>A.</b> jiāozi</span></label><label><input type="radio" name="q19" value="B"> <span><b>B.</b> jiǎozi</span></label><label><input type="radio" name="q19" value="C"> <span><b>C.</b> jiàozi</span></label><label><input type="radio" name="q19" value="D"> <span><b>D.</b> jiàozǐ</span></label></div></div><div class="q" id="q20"><div class="qtext"><b>Câu 20.</b> Pinyin đúng của “人民币” là:</div><div class="opts"><label><input type="radio" name="q20" value="A"> <span><b>A.</b> rénmínbì</span></label><label><input type="radio" name="q20" value="B"> <span><b>B.</b> rénmǐnbì</span></label><label><input type="radio" name="q20" value="C"> <span><b>C.</b> rénmínbǐ</span></label><label><input type="radio" name="q20" value="D"> <span><b>D.</b> rénmīnbì</span></label></div></div><div class="q" id="q21"><div class="qtext"><b>Câu 21.</b> Pinyin đúng của “办公室” là:</div><div class="opts"><label><input type="radio" name="q21" value="A"> <span><b>A.</b> bàngōngshì</span></label><label><input type="radio" name="q21" value="B"> <span><b>B.</b> bàngōngshí</span></label><label><input type="radio" name="q21" value="C"> <span><b>C.</b> bàn gōngshì</span></label><label><input type="radio" name="q21" value="D"> <span><b>D.</b> bàngòngshì</span></label></div></div><div class="q" id="q22"><div class="qtext"><b>Câu 22.</b> Pinyin đúng của “电话号码” là:</div><div class="opts"><label><input type="radio" name="q22" value="A"> <span><b>A.</b> diànhuà hàomǎ</span></label><label><input type="radio" name="q22" value="B"> <span><b>B.</b> diànhuá hàomǎ</span></label><label><input type="radio" name="q22" value="C"> <span><b>C.</b> diànhuà hǎomǎ</span></label><label><input type="radio" name="q22" value="D"> <span><b>D.</b> diànhuà hǎomà</span></label></div></div><div class="q" id="q23"><div class="qtext"><b>Câu 23.</b> Pinyin đúng của “欢迎” là:</div><div class="opts"><label><input type="radio" name="q23" value="A"> <span><b>A.</b> huānyǐng</span></label><label><input type="radio" name="q23" value="B"> <span><b>B.</b> huǎnyíng</span></label><label><input type="radio" name="q23" value="C"> <span><b>C.</b> huānyíng</span></label><label><input type="radio" name="q23" value="D"> <span><b>D.</b> huānyìn</span></label></div></div><div class="q" id="q24"><div class="qtext"><b>Câu 24.</b> Pinyin đúng của “教授” là:</div><div class="opts"><label><input type="radio" name="q24" value="A"> <span><b>A.</b> jiàoshòu</span></label><label><input type="radio" name="q24" value="B"> <span><b>B.</b> jiāoshòu</span></label><label><input type="radio" name="q24" value="C"> <span><b>C.</b> jiàoshǒu</span></label><label><input type="radio" name="q24" value="D"> <span><b>D.</b> jiàosòu</span></label></div></div><div class="q" id="q25"><div class="qtext"><b>Câu 25.</b> Pinyin đúng của “星期日” là:</div><div class="opts"><label><input type="radio" name="q25" value="A"> <span><b>A.</b> xīngqīrì</span></label><label><input type="radio" name="q25" value="B"> <span><b>B.</b> xīngqírì</span></label><label><input type="radio" name="q25" value="C"> <span><b>C.</b> xīngqīyì</span></label><label><input type="radio" name="q25" value="D"> <span><b>D.</b> xīngqīrī</span></label></div></div></section><section class="card"><h2>PHẦN III. NGỮ PHÁP</h2><p>Chọn đáp án đúng A, B, C hoặc D.</p><div class="q" id="q26"><div class="qtext"><b>Câu 26.</b> 汉语 ______ 难。</div><div class="opts"><label><input type="radio" name="q26" value="A"> <span><b>A.</b> 很</span></label><label><input type="radio" name="q26" value="B"> <span><b>B.</b> 吗</span></label><label><input type="radio" name="q26" value="C"> <span><b>C.</b> 谁</span></label><label><input type="radio" name="q26" value="D"> <span><b>D.</b> 哪儿</span></label></div></div><div class="q" id="q27"><div class="qtext"><b>Câu 27.</b> 我 ______ 去邮局。</div><div class="opts"><label><input type="radio" name="q27" value="A"> <span><b>A.</b> 不</span></label><label><input type="radio" name="q27" value="B"> <span><b>B.</b> 不是</span></label><label><input type="radio" name="q27" value="C"> <span><b>C.</b> 没有</span></label><label><input type="radio" name="q27" value="D"> <span><b>D.</b> 没是</span></label></div></div><div class="q" id="q28"><div class="qtext"><b>Câu 28.</b> 今天星期 ______？</div><div class="opts"><label><input type="radio" name="q28" value="A"> <span><b>A.</b> 什么</span></label><label><input type="radio" name="q28" value="B"> <span><b>B.</b> 几</span></label><label><input type="radio" name="q28" value="C"> <span><b>C.</b> 谁</span></label><label><input type="radio" name="q28" value="D"> <span><b>D.</b> 哪儿</span></label></div></div><div class="q" id="q29"><div class="qtext"><b>Câu 29.</b> 这是谁 ______ 杂志？</div><div class="opts"><label><input type="radio" name="q29" value="A"> <span><b>A.</b> 吗</span></label><label><input type="radio" name="q29" value="B"> <span><b>B.</b> 呢</span></label><label><input type="radio" name="q29" value="C"> <span><b>C.</b> 的</span></label><label><input type="radio" name="q29" value="D"> <span><b>D.</b> 吧</span></label></div></div><div class="q" id="q30"><div class="qtext"><b>Câu 30.</b> 王老师 ______ 办公室工作。</div><div class="opts"><label><input type="radio" name="q30" value="A"> <span><b>A.</b> 在</span></label><label><input type="radio" name="q30" value="B"> <span><b>B.</b> 是</span></label><label><input type="radio" name="q30" value="C"> <span><b>C.</b> 叫</span></label><label><input type="radio" name="q30" value="D"> <span><b>D.</b> 有</span></label></div></div><div class="q" id="q31"><div class="qtext"><b>Câu 31.</b> 你要 ______ 个包子？</div><div class="opts"><label><input type="radio" name="q31" value="A"> <span><b>A.</b> 多少</span></label><label><input type="radio" name="q31" value="B"> <span><b>B.</b> 什么</span></label><label><input type="radio" name="q31" value="C"> <span><b>C.</b> 谁</span></label><label><input type="radio" name="q31" value="D"> <span><b>D.</b> 哪儿</span></label></div></div><div class="q" id="q32"><div class="qtext"><b>Câu 32.</b> 苹果太 ______ 了。</div><div class="opts"><label><input type="radio" name="q32" value="A"> <span><b>A.</b> 贵</span></label><label><input type="radio" name="q32" value="B"> <span><b>B.</b> 多少</span></label><label><input type="radio" name="q32" value="C"> <span><b>C.</b> 换</span></label><label><input type="radio" name="q32" value="D"> <span><b>D.</b> 住</span></label></div></div><div class="q" id="q33"><div class="qtext"><b>Câu 33.</b> 请等 ______ 。</div><div class="opts"><label><input type="radio" name="q33" value="A"> <span><b>A.</b> 什么</span></label><label><input type="radio" name="q33" value="B"> <span><b>B.</b> 一下儿</span></label><label><input type="radio" name="q33" value="C"> <span><b>C.</b> 哪儿</span></label><label><input type="radio" name="q33" value="D"> <span><b>D.</b> 谁</span></label></div></div><div class="q" id="q34"><div class="qtext"><b>Câu 34.</b> 我学习汉语，他 ______ 学习汉语。</div><div class="opts"><label><input type="radio" name="q34" value="A"> <span><b>A.</b> 都</span></label><label><input type="radio" name="q34" value="B"> <span><b>B.</b> 也</span></label><label><input type="radio" name="q34" value="C"> <span><b>C.</b> 很</span></label><label><input type="radio" name="q34" value="D"> <span><b>D.</b> 太</span></label></div></div><div class="q" id="q35"><div class="qtext"><b>Câu 35.</b> 我和安娜 ______ 是留学生。</div><div class="opts"><label><input type="radio" name="q35" value="A"> <span><b>A.</b> 也</span></label><label><input type="radio" name="q35" value="B"> <span><b>B.</b> 很</span></label><label><input type="radio" name="q35" value="C"> <span><b>C.</b> 都</span></label><label><input type="radio" name="q35" value="D"> <span><b>D.</b> 不</span></label></div></div></section><section class="card"><h2>PHẦN IV. ĐỌC HIỂU</h2><div class="passage">今天星期三。中午，陈明和朋友一起去食堂。他要一碗米饭、一碗鸡蛋汤和两个包子。他的朋友要饺子。吃完以后，陈明去办公室找王老师，因为明天有汉语课。他还给王老师一本杂志。</div><div class="q" id="q36"><div class="qtext"><b>Câu 36.</b> 陈明什么时候去食堂？</div><div class="opts"><label><input type="radio" name="q36" value="A"> <span><b>A.</b> 早上</span></label><label><input type="radio" name="q36" value="B"> <span><b>B.</b> 中午</span></label><label><input type="radio" name="q36" value="C"> <span><b>C.</b> 下午</span></label><label><input type="radio" name="q36" value="D"> <span><b>D.</b> 晚上</span></label></div></div><div class="q" id="q37"><div class="qtext"><b>Câu 37.</b> 陈明和谁一起去食堂？</div><div class="opts"><label><input type="radio" name="q37" value="A"> <span><b>A.</b> 老师</span></label><label><input type="radio" name="q37" value="B"> <span><b>B.</b> 同学</span></label><label><input type="radio" name="q37" value="C"> <span><b>C.</b> 朋友</span></label><label><input type="radio" name="q37" value="D"> <span><b>D.</b> 营业员</span></label></div></div><div class="q" id="q38"><div class="qtext"><b>Câu 38.</b> 陈明要几个包子？</div><div class="opts"><label><input type="radio" name="q38" value="A"> <span><b>A.</b> 一个</span></label><label><input type="radio" name="q38" value="B"> <span><b>B.</b> 两个</span></label><label><input type="radio" name="q38" value="C"> <span><b>C.</b> 三个</span></label><label><input type="radio" name="q38" value="D"> <span><b>D.</b> 四个</span></label></div></div><div class="q" id="q39"><div class="qtext"><b>Câu 39.</b> 陈明为什么去办公室？</div><div class="opts"><label><input type="radio" name="q39" value="A"> <span><b>A.</b> 换钱</span></label><label><input type="radio" name="q39" value="B"> <span><b>B.</b> 找老师</span></label><label><input type="radio" name="q39" value="C"> <span><b>C.</b> 买水果</span></label><label><input type="radio" name="q39" value="D"> <span><b>D.</b> 打电话</span></label></div></div><div class="q" id="q40"><div class="qtext"><b>Câu 40.</b> 陈明给王老师什么？</div><div class="opts"><label><input type="radio" name="q40" value="A"> <span><b>A.</b> 一本书</span></label><label><input type="radio" name="q40" value="B"> <span><b>B.</b> 一封信</span></label><label><input type="radio" name="q40" value="C"> <span><b>C.</b> 一本杂志</span></label><label><input type="radio" name="q40" value="D"> <span><b>D.</b> 一个手机</span></label></div></div></section><section class="card"><h2>PHẦN V. SẮP XẾP CÂU</h2><p>Sắp xếp các từ sau thành câu hoàn chỉnh.</p><div class="q" id="q41"><div class="qtext"><b>Câu 41.</b> 王老师 / 上午 / 在 / 办公室 / 工作</div><textarea name="q41" placeholder="Nhập câu hoàn chỉnh bằng tiếng Trung..."></textarea></div><div class="q" id="q42"><div class="qtext"><b>Câu 42.</b> 你 / 这本 / 中文 / 是 / 谁 / 的 / 书</div><textarea name="q42" placeholder="Nhập câu hoàn chỉnh bằng tiếng Trung..."></textarea></div><div class="q" id="q43"><div class="qtext"><b>Câu 43.</b> 星期日 / 我 / 和 / 朋友 / 一起 / 去 / 公园</div><textarea name="q43" placeholder="Nhập câu hoàn chỉnh bằng tiếng Trung..."></textarea></div><div class="q" id="q44"><div class="qtext"><b>Câu 44.</b> 我的 / 同学 / 下午 / 在 / 食堂 / 吃 / 饺子 / 和 / 包子</div><textarea name="q44" placeholder="Nhập câu hoàn chỉnh bằng tiếng Trung..."></textarea></div></section><section class="card"><h2>PHẦN VI. DỊCH CÂU</h2><p>Dịch các câu sau sang tiếng Trung.</p><div class="q" id="q45"><div class="qtext"><b>Câu 45.</b> Tôi là người Việt Nam, hiện đang học tiếng Trung ở Bắc Kinh.</div><textarea name="q45" placeholder="Nhập bản dịch tiếng Trung..."></textarea></div><div class="q" id="q46"><div class="qtext"><b>Câu 46.</b> Chiều mai tôi muốn đến ngân hàng đổi tiền, sau đó đến thư viện học tiếng Hán.</div><textarea name="q46" placeholder="Nhập bản dịch tiếng Trung..."></textarea></div><div class="q" id="q47"><div class="qtext"><b>Câu 47.</b> Hai người bạn của tôi đều là lưu học sinh, nhưng một người học tiếng Anh và một người học tiếng Trung.</div><textarea name="q47" placeholder="Nhập bản dịch tiếng Trung..."></textarea></div><div class="q" id="q48"><div class="qtext"><b>Câu 48.</b> Bạn có biết người bạn Trung Quốc của tôi sống ở phòng nào và số điện thoại của anh ấy là bao nhiêu không?</div><textarea name="q48" placeholder="Nhập bản dịch tiếng Trung..."></textarea></div></section>
-<section class="card"><div class="actions"><button class="action submit" onclick="submitExam()">📤 NỘP BÀI</button><button class="action secondary" onclick="saveDraft()">💾 LƯU BÀI</button><button class="action reset" onclick="resetExam()">🔄 LÀM LẠI</button></div></section>
-<section class="card" id="result"><h2>KẾT QUẢ</h2><div class="score" id="score"></div><div class="correct" id="correct"></div><div id="resultDetail"></div></section>
+<section class="card"><div class="actions"><button class="action submit" id="submitBtn" onclick="submitExam()">📤 NỘP BÀI</button><button class="action reset" id="resetBtn" onclick="resetExam()">🔄 LÀM LẠI</button></div></section>
+<section class="card" id="result"><h2>KẾT QUẢ</h2><div class="score" id="score"></div>
+<button id="downloadPdfBtn" type="button" class="teacher-submit" style="margin:10px auto 0;display:block;font-size:16px;padding:12px 20px;">📄 Tải bài nộp cho giáo viên (PDF)</button><div class="correct" id="correct"></div><div class="result-note">Kết quả cuối cùng sẽ được công bố sau khi giáo viên xem xét đánh giá lại phần tự luận.</div><div id="resultDetail"></div></section>
 </div></main></div>
 <script>
 const MCQ={1:"A",2:"C",3:"C",4:"B",5:"A",6:"B",7:"A",8:"B",9:"C",10:"B",11:"A",12:"C",13:"C",14:"B",15:"B",16:"B",17:"A",18:"C",19:"B",20:"A",21:"A",22:"A",23:"C",24:"A",25:"A",26:"A",27:"A",28:"B",29:"C",30:"A",31:"A",32:"A",33:"B",34:"B",35:"C",36:"B",37:"C",38:"B",39:"B",40:"C"};
@@ -278,4 +280,187 @@ document.addEventListener("DOMContentLoaded",()=>{
   loadDraft();
   progress();
 });
-</script></body></html>
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  const btn = document.getElementById('downloadPdfBtn');
+  if (!btn) return;
+
+  btn.addEventListener('click', async function(){
+    if (!window.jspdf || !window.html2canvas) {
+      alert('Không thể tạo PDF. Vui lòng kiểm tra kết nối Internet rồi thử lại.');
+      return;
+    }
+
+    const oldText = btn.innerText;
+    btn.disabled = true;
+    btn.innerText = '⏳ Đang tạo PDF...';
+
+    let report = null;
+
+    try {
+      const nameEl = document.getElementById('studentName');
+      const dateEl = document.getElementById('examDate');
+      const name = nameEl ? nameEl.value.trim() : '';
+      const date = dateEl ? dateEl.value : '';
+
+      // Create a clean, browser-rendered report. The browser's own font
+      // engine handles Vietnamese diacritics and Chinese characters correctly.
+      report = document.createElement('div');
+      report.id = 'pdfReport';
+      report.style.cssText = [
+        'position:fixed',
+        'left:-100000px',
+        'top:0',
+        'width:794px',
+        'box-sizing:border-box',
+        'padding:42px 48px',
+        'background:#fff',
+        'color:#111',
+        'font-family:"Arial","Microsoft YaHei","Noto Sans CJK SC","Noto Sans",sans-serif',
+        'font-size:15px',
+        'line-height:1.55',
+        'letter-spacing:0'
+      ].join(';');
+
+      const title = document.createElement('div');
+      title.textContent = 'BÀI KIỂM TRA HÁN NGỮ 1 – BÀI 1–11';
+      title.style.cssText = 'font-size:25px;font-weight:800;text-align:center;margin-bottom:20px;';
+      report.appendChild(title);
+
+      const info = document.createElement('div');
+      info.style.cssText = 'font-size:16px;margin-bottom:18px;';
+      const nameLine = document.createElement('div');
+      nameLine.innerHTML = '<b>Họ và tên:</b> ';
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = name;
+      nameLine.appendChild(nameSpan);
+      const dateLine = document.createElement('div');
+      dateLine.innerHTML = '<b>Ngày làm bài:</b> ';
+      const dateSpan = document.createElement('span');
+      dateSpan.textContent = date;
+      dateLine.appendChild(dateSpan);
+      info.appendChild(nameLine);
+      info.appendChild(dateLine);
+      report.appendChild(info);
+
+      const resultTitle = document.createElement('div');
+      resultTitle.textContent = 'KẾT QUẢ KIỂM TRA';
+      resultTitle.style.cssText = 'font-size:21px;font-weight:800;margin:12px 0 8px;';
+      report.appendChild(resultTitle);
+
+      const result = document.getElementById('result');
+      if (result) {
+        const clone = result.cloneNode(true);
+
+        // Remove controls from the exported report.
+        clone.querySelectorAll(
+          'button, input, textarea, select, #downloadPdfBtn, .teacher-controls'
+        ).forEach(el => el.remove());
+
+        // Force the result to use a Unicode-capable browser font and normal spacing.
+        clone.style.fontFamily = '"Arial","Microsoft YaHei","Noto Sans CJK SC","Noto Sans",sans-serif';
+        clone.style.letterSpacing = '0';
+        clone.style.wordSpacing = '0';
+
+        report.appendChild(clone);
+      }
+
+      document.body.appendChild(report);
+
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      // Render the report as an image. This avoids jsPDF's built-in
+      // WinAnsi/Helvetica encoding problem completely.
+      const canvas = await html2canvas(report, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        allowTaint: false,
+        foreignObjectRendering: true,
+        logging: false,
+        windowWidth: 794
+      });
+
+      report.remove();
+      report = null;
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({
+        unit: 'mm',
+        format: 'a4',
+        orientation: 'portrait',
+        compress: true
+      });
+
+      const pageW = 210;
+      const pageH = 297;
+      const margin = 8;
+      const usableW = pageW - margin * 2;
+      const usableH = pageH - margin * 2;
+
+      // Split the rendered image into A4 pages without resampling text.
+      const pxPerMm = canvas.width / usableW;
+      const pagePxH = Math.floor(usableH * pxPerMm);
+
+      let yPx = 0;
+      let pageIndex = 0;
+
+      while (yPx < canvas.height) {
+        const sliceH = Math.min(pagePxH, canvas.height - yPx);
+        const pageCanvas = document.createElement('canvas');
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sliceH;
+
+        const ctx = pageCanvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        ctx.drawImage(
+          canvas,
+          0, yPx, canvas.width, sliceH,
+          0, 0, canvas.width, sliceH
+        );
+
+        if (pageIndex > 0) pdf.addPage();
+
+        const hMm = sliceH / pxPerMm;
+        pdf.addImage(
+          pageCanvas.toDataURL('image/jpeg', 0.95),
+          'JPEG',
+          margin,
+          margin,
+          usableW,
+          hMm,
+          undefined,
+          'FAST'
+        );
+
+        yPx += sliceH;
+        pageIndex++;
+      }
+
+      const safeName = (name || 'hoc-sinh')
+        .replace(/[\\/:*?"<>|]+/g, '_')
+        .trim() || 'hoc-sinh';
+
+      pdf.save('Bai-nop-Han-Ngu-1-' + safeName + '.pdf');
+
+    } catch (err) {
+      console.error(err);
+      if (report) report.remove();
+      alert('Không thể tạo PDF. Vui lòng thử lại.');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = oldText;
+    }
+  });
+})();
+</script>
+
+</body></html>
