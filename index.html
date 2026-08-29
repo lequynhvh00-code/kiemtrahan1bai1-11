@@ -144,8 +144,8 @@ function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-
 function progress(){let answered=0;for(let i=1;i<=48;i++){let e=document.querySelector('[name="q'+i+'"]');let ok=e&&(e.type==="radio"?document.querySelector('[name="q'+i+'"]:checked'):e.value.trim());if(ok)answered++;let b=document.querySelector('.navbtn:nth-child('+i+')');if(b)b.classList.toggle("done",!!ok)}$("#progText").textContent=answered+"/48 câu";$("#topProg").textContent=Math.round(answered/48*100)+"%";$("#pfill").style.width=(answered/48*100)+"%";$("#barfill").style.width=(answered/48*100)+"%";}
 document.addEventListener("input",progress);document.addEventListener("change",progress);
 function go(n){let e=$("#q"+n);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});document.querySelectorAll(".q").forEach(x=>x.classList.remove("active"));e.classList.add("active")}}
-function saveAttempt(){try{localStorage.setItem("hanngu1_bai1_11_attempt",JSON.stringify(attemptState));}catch(e){}}
-function getAttempt(){try{return JSON.parse(localStorage.getItem("hanngu1_bai1_11_attempt")||"null");}catch(e){return null;}}
+function saveAttempt(){try{localStorage.setItem("hanngu1_bai1_11_attempt_blank_v2",JSON.stringify(attemptState));}catch(e){}}
+function getAttempt(){try{return JSON.parse(localStorage.getItem("hanngu1_bai1_11_attempt_blank_v2")||"null");}catch(e){return null;}}
 function restoreAttempt(){
   const a=getAttempt(); if(!a||!a.startedAt)return false;
   attemptState=a; started=true;
@@ -168,8 +168,8 @@ function startExam(){
   document.body.classList.remove("exam-locked"); $("#startScreen").style.display="none"; startTimer(); progress();
 }
 
-function saveDraft(){const data={name:$("#studentName").value,date:$("#examDate").value,answers:{}};for(let i=1;i<=48;i++){let e=document.querySelector('[name="q'+i+'"]');if(e)data.answers[i]=e.type==="radio"?(document.querySelector('[name="q'+i+'"]:checked')||{}).value:e.value}localStorage.setItem("hanngu1_exam_draft",JSON.stringify(data));alert("Đã lưu bài làm trên thiết bị này.");}
-function loadDraft(){try{let d=JSON.parse(localStorage.getItem("hanngu1_exam_draft"));if(!d)return;const name=$("#studentName"),date=$("#examDate");if(name&&!started)name.value=d.name||"";if(date&&!started&&d.date)date.value=d.date;Object.entries(d.answers||{}).forEach(([n,v])=>{let r=document.querySelector('[name="q'+n+'"][value="'+v+'"]');if(r)r.checked=true;else{let e=document.querySelector('[name="q'+n+'"]');if(e)e.value=v}})}catch(e){}}
+function saveDraft(){const data={name:$("#studentName").value,date:$("#examDate").value,answers:{}};for(let i=1;i<=48;i++){let e=document.querySelector('[name="q'+i+'"]');if(e)data.answers[i]=e.type==="radio"?(document.querySelector('[name="q'+i+'"]:checked')||{}).value:e.value}localStorage.setItem("hanngu1_exam_draft_blank_v2",JSON.stringify(data));alert("Đã lưu bài làm trên thiết bị này.");}
+function loadDraft(){try{let d=JSON.parse(localStorage.getItem("hanngu1_exam_draft_blank_v2"));if(!d)return;const name=$("#studentName"),date=$("#examDate");if(name&&!started)name.value=d.name||"";if(date&&!started&&d.date)date.value=d.date;Object.entries(d.answers||{}).forEach(([n,v])=>{let r=document.querySelector('[name="q'+n+'"][value="'+v+'"]');if(r)r.checked=true;else{let e=document.querySelector('[name="q'+n+'"]');if(e)e.value=v}})}catch(e){}}
 function containsAll(text,arr){let t=norm(text);return arr.every(x=>t.includes(norm(x)))}
 function flexibleScore(n,text,rules){let t=norm(text);if(!t)return 0;let hits=rules.filter(group=>containsAll(t,group)).length;return Math.min(1,hits/rules.length)}
 function grade(){
